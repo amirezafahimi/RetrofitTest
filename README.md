@@ -1,6 +1,6 @@
 # RetrofitTest
 
-A small Android app for practising **Retrofit** and **RecyclerView** in Java. It uses the free test API [JSONPlaceholder](https://jsonplaceholder.typicode.com/).
+A small Android app for practising **Retrofit**, **RecyclerView** and the **MVP** pattern in Java. It uses the free test API [JSONPlaceholder](https://jsonplaceholder.typicode.com/).
 
 ## What it does
 
@@ -16,13 +16,16 @@ A small Android app for practising **Retrofit** and **RecyclerView** in Java. It
 
 All paths are under `app/src/main/java/com/example/amirreza/retrofit/`.
 
-| File | Content |
+| Path | Content |
 |---|---|
-| `Services.java` | The Retrofit interface |
-| `UsersFragment.java`, `UserRecyclerViewAdapter.java` | The user list |
-| `PostFragment.java`, `PostRecyclerViewAdapter.java` | The post list |
-| `User.java`, `Posts.java` | Data models, read with Gson |
-| `MainActivity.java` | Switches between the two fragments |
+| `user/` | The user list: fragment, presenter and list adapter |
+| `post/` | The post list: fragment, presenter and list adapter |
+| `data/UserRepository.java`, `data/PostRepository.java` | Load the data for the presenters |
+| `data/source/` | The Retrofit interface and client |
+| `data/model/` | `User` and `Post`, read with Gson |
+| `activity/MainActivity.java` | Switches between the two fragments |
+
+A fragment asks its presenter for data, the presenter asks the repository, and the result comes back to the fragment to show.
 
 ## Run
 
