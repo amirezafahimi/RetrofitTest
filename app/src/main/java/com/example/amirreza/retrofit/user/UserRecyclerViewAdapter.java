@@ -1,30 +1,34 @@
-package com.example.amirreza.retrofit;
+package com.example.amirreza.retrofit.user;
 
 import android.content.Context;
 import android.support.v7.widget.RecyclerView;
+import android.util.Log;
 import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
 import android.widget.TextView;
 
+import com.example.amirreza.retrofit.R;
+import com.example.amirreza.retrofit.data.model.User;
+
+import java.util.ArrayList;
 import java.util.List;
 
 public class UserRecyclerViewAdapter extends RecyclerView.Adapter<UserRecyclerViewAdapter.ViewHolder> {
-    private List<User> users;
+    private List<User> users = new ArrayList<>();
     private LayoutInflater mInflater;
     private ItemClickListener mClickListener;
 
     // data is passed into the constructor
-    UserRecyclerViewAdapter(Context context, List<User> users) {
+    public UserRecyclerViewAdapter(Context context) {
         this.mInflater = LayoutInflater.from(context);
-        this.users = users;
     }
 
-    // data is passed into the constructor
-    /*RecyclerViewAdapter(Context context, List<Comment> userComments) {
-        this.mInflater = LayoutInflater.from(context);
-        this.userComments = userComments;
-    }*/
+    public void setData(List<User> users){
+        this.users = users;
+        notifyDataSetChanged();
+    }
+
 
     // inflates the row layout from xml when needed
     @Override
@@ -62,17 +66,13 @@ public class UserRecyclerViewAdapter extends RecyclerView.Adapter<UserRecyclerVi
 
         @Override
         public void onClick(View view) {
+            Log.e("Tag",users.size()+" "+getAdapterPosition());
             if (mClickListener != null) mClickListener.onItemClick(view, getAdapterPosition());
         }
     }
 
-    // convenience method for getting data at click position
-//    String getItem(int id) {
-//        return users.get(id);
-//    }
-
     // allows clicks events to be caught
-    void setClickListener(ItemClickListener itemClickListener) {
+    public void setClickListener(ItemClickListener itemClickListener) {
         this.mClickListener = itemClickListener;
     }
 

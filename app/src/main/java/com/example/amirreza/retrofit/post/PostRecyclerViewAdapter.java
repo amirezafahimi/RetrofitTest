@@ -1,4 +1,4 @@
-package com.example.amirreza.retrofit;
+package com.example.amirreza.retrofit.post;
 
 import android.content.Context;
 import android.support.v7.widget.RecyclerView;
@@ -7,16 +7,24 @@ import android.view.View;
 import android.view.ViewGroup;
 import android.widget.TextView;
 
+import com.example.amirreza.retrofit.R;
+import com.example.amirreza.retrofit.data.model.Post;
+
+import java.util.ArrayList;
 import java.util.List;
 
 public class PostRecyclerViewAdapter extends RecyclerView.Adapter<PostRecyclerViewAdapter.ViewHolder> {
-    List<Posts> posts;
+    List<Post> posts = new ArrayList<>();
     private LayoutInflater mInflater;
 
     // data is passed into the constructor
-    PostRecyclerViewAdapter(Context context, List<Posts> posts) {
+    public PostRecyclerViewAdapter(Context context) {
         this.mInflater = LayoutInflater.from(context);
+    }
+
+    public void setData(List<Post> posts){
         this.posts = posts;
+        notifyDataSetChanged();
     }
 
     // inflates the row layout from xml when needed
